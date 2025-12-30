@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://llvim2g1n45j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nhxoo"]
+size = Vector2(30, 28)
+
+[node name="Area2D" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_nhxoo")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

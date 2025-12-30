@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://css3m6kt3cqfi"]
+
+[ext_resource type="Script" uid="uid://crfprmcd7ubke" path="res://scripts/message.gd" id="1_x5w8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pffde"]
+size = Vector2(20, 14)
+
+[node name="message" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_x5w8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pffde")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+texture_filter = 2
+offset_left = -10.0
+offset_top = -30.0
+offset_right = 51.0
+offset_bottom = -7.0
+theme_override_font_sizes/font_size = 5
+text = "Interact"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
